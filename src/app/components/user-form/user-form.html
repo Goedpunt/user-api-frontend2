@@ -1,0 +1,81 @@
+<div class="card mb-4">
+  <h2 class="text-xl font-semibold mb-4">{{ user ? 'Edit User' : 'Create User' }}</h2>
+
+  <form [formGroup]="form">
+    <div class="grid grid-cols-2 gap-4 mb-4">
+      <div class="flex flex-col gap-1">
+        <label class="font-medium">First Name</label>
+        <input pInputText formControlName="firstName" placeholder="Name" />
+        @if (firstName?.invalid && firstName?.touched) {
+          <small class="text-red-500">
+            @if (firstName?.errors?.['required']) {
+              First name is required
+            }
+            @if (firstName?.errors?.['minlength']) {
+              Minimum 2 characters
+            }
+          </small>
+        }
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium">Last Name</label>
+        <input pInputText formControlName="lastName" placeholder="Last Name" />
+        @if (lastName?.invalid && lastName?.touched) {
+          <small class="text-red-500">
+            @if (lastName?.errors?.['required']) {
+              Last name is required
+            }
+            @if (lastName?.errors?.['minlength']) {
+              Minimum 2 characters
+            }
+          </small>
+        }
+      </div>
+
+      <div class="flex flex-col gap-1 col-span-2">
+        <label class="font-medium">Email</label>
+        <input pInputText formControlName="email" placeholder="E-mail" type="email" />
+        @if (email?.invalid && email?.touched) {
+          <small class="text-red-500">
+            @if (email?.errors?.['required']) {
+              Email is required
+            }
+            @if (email?.errors?.['email']) {
+              Please enter a valid email address
+            }
+          </small>
+        }
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium">Role</label>
+        <p-select
+          formControlName="role"
+          [options]="roles"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="Select a role"
+        />
+        @if (role?.invalid && role?.touched) {
+          <small class="text-red-500">Please select a role</small>
+        }
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium">Status</label>
+        <p-select
+          formControlName="isActive"
+          [options]="statuses"
+          optionLabel="label"
+          optionValue="value"
+        />
+      </div>
+    </div>
+
+    <div class="flex justify-end gap-2">
+      <p-button label="Cancel" severity="secondary" (onClick)="cancel()" />
+      <p-button label="{{ user ? 'Update' : 'Create' }}" (onClick)="save()" />
+    </div>
+  </form>
+</div>
